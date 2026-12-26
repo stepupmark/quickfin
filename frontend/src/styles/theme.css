@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   QuickFin — design tokens
+   Direction: "precision instrument". Warm paper ground, ink-blue structure,
+   Fraunces for display, IBM Plex for the working surface, Plex Mono for figures.
+   ========================================================================= */
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Grounds */
+  --color-paper: #f7f5f0;
+  --color-paper-sunk: #efeade;
+  --color-surface: #ffffff;
+  --color-surface-muted: #faf9f5;
+
+  /* Text */
+  --color-ink: #171b22;
+  --color-ink-soft: #39414d;
+  --color-muted: #6d6960;
+  --color-faint: #9c968b;
+
+  /* Rules & borders */
+  --color-line: #e5e0d5;
+  --color-line-strong: #d3ccbd;
+
+  /* Structure — ink blue */
+  --color-primary: #12314f;
+  --color-primary-hover: #0d2540;
+  --color-primary-soft: #e9eff6;
+  --color-primary-ring: rgba(18, 49, 79, 0.35);
+
+  /* Accent — brass */
+  --color-accent: #b08d2f;
+  --color-accent-soft: #f7f0da;
+
+  /* Semantics */
+  --color-success: #1f6f4a;
+  --color-success-soft: #e3f1e9;
+  --color-warning: #95670f;
+  --color-warning-soft: #f8efd6;
+  --color-danger: #a02c2c;
+  --color-danger-soft: #f8e7e5;
+  --color-info: #2e6ca4;
+  --color-info-soft: #e7eff7;
+
+  /* Debit / credit — deliberately neutral, neither is "good" */
+  --color-debit: #1e4e79;
+  --color-credit: #7a4a8c;
+
+  /* Radii */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgba(23, 27, 34, 0.05), 0 1px 1px rgba(23, 27, 34, 0.03);
+  --shadow-raised: 0 2px 6px -2px rgba(23, 27, 34, 0.1), 0 1px 2px rgba(23, 27, 34, 0.05);
+  --shadow-pop: 0 16px 40px -16px rgba(23, 27, 34, 0.32), 0 3px 10px rgba(23, 27, 34, 0.08);
+
+  /* Motion */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+
+  /* Figures always align: opt the whole app into tabular numerals. */
+  numbers,
+  .figure {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-faint) 45%, transparent);
+    border-radius: 999px;
+    border: 3px solid var(--color-paper);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--color-faint) 70%, transparent);
+  }
+}
+
+/* --- Custom utilities ----------------------------------------------------- */
+
+/* A faint ledger ruling, for empty states and the report ground. */
+@utility bg-ledger-rule {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    var(--color-line) 27px,
+    var(--color-line) 28px
+  );
+}
+
+/* Paper grain: two soft radial washes over the ground. */
+@utility bg-paper-grain {
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(176, 141, 47, 0.06), transparent 60%),
+    radial-gradient(1000px 520px at 100% 0%, rgba(18, 49, 79, 0.06), transparent 55%);
+}
+
+/* A hairline rule that reads like an accounting rule. */
+@utility rule-ink {
+  border-bottom: 1px solid var(--color-line-strong);
+}
+
+@utility figure {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Animations ----------------------------------------------------------- */
+
+@keyframes fl-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fl-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fl-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fl-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@utility animate-fade-up {
+  animation: fl-fade-up 0.42s var(--ease-out-quint) both;
+}
+
+@utility animate-fade-in {
+  animation: fl-fade-in 0.3s ease-out both;
+}
+
+@utility animate-scale-in {
+  animation: fl-scale-in 0.22s var(--ease-out-quint) both;
+}

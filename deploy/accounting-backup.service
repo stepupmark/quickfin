@@ -1,0 +1,10 @@
+[Unit]
+Description=Accounting database backup
+After=network.target postgresql.service
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/accounting
+ExecStart=/usr/bin/bash /home/ubuntu/accounting/deploy/backup.sh

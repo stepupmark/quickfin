@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+*.sqlite3
+media/
+staticfiles/
+.screenshots/
+*.dump
+admin credentials
+frontend/node_modules/
+frontend/dist/
+
+# Environment examples stay tracked; real env files never do.
+!.env.example
+!.env.production.example
+!frontend/.env.production

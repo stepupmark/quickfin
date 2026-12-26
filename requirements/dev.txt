@@ -1,0 +1,8 @@
+-r base.txt
+
+# pytest 9 breaks pytest-django 4.x (NodeId._str_cache); hold on the 8.x line.
+pytest>=8.4,<9
+pytest-django>=4.8
+pytest-cov>=5.0
+factory-boy>=3.3
+ruff>=0.6

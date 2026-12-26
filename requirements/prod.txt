@@ -1,0 +1,4 @@
+-r base.txt
+
+# WSGI server used in production (systemd unit runs gunicorn).
+gunicorn>=22.0,<24

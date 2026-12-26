@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the Accounting database backup daily
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+Unit=accounting-backup.service
+
+[Install]
+WantedBy=timers.target
